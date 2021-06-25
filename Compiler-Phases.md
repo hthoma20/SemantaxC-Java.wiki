@@ -44,4 +44,6 @@ A working list of annotations made:
 
 ## Phase 3 - Code generation
 
-The SemantaxC implementation in this repository is predominately a Java program. However, the output of this Java program is a set of C sources files
+The SemantaxC implementation in this repository is predominately a Java program. However, the output of this Java program is a set of C sources files. These files are then compiled and linked with the [Semantax runtime] using a C compiler, such as gcc or clang. The runtime contains types and functions needed for all Semantax programs, such as arrays, functions, garbage collection, and runtime progcalls (like @addint, @initarray, @invokefun).
+
+[Semantax runtime]: todo add link once runtime is available
