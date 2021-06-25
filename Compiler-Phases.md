@@ -28,4 +28,20 @@ During the second phase, some amount of type checking is automatically completed
 
 ## Phase 2 - Semantic Analysis
 
+The semantic phase has multiple responsibilities. It lays ground work for code generation by ensuring that the AST is semantically correct (up to the guarantees of the Semantax language), and by adding annotations to the AST regarding variable referencing.
+
+A working list of the semantic checks performed:
+- the name in a @decl(name, type) progcall is not already declared in the local scope
+- the name in an @bind(name, value) progcall is already declared in the scope and has type assignable from the type of the value
+- the arg type is assignable to the input type in an @invokefun(fun, arg) progcall
+- the name in an @jumpif(name, condition) progcall corresponds to exactly one @label(name) in the local scope
+- the name of a variable reference will have already been declared and bound at the point of execution
+
+A working list of annotations made:
+- variable references are tied to their @decl progcall
+- @jumpif progcalls are tied the the corresponding @label
+
+
 ## Phase 3 - Code generation
+
+The SemantaxC implementation in this repository is predominately a Java program. However, the output of this Java program is a set of C sources files
