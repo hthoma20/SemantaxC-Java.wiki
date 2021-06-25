@@ -16,7 +16,7 @@ Much like the compiler as a whole can be thought of as a function from Semantax 
 
 ## Phase 1 - Parsing
 
-The parser itself is broken into two phases.
+The responsibility of the parser is to verify that a source program is *syntactically* correct,The parser itself is broken into two phases.
 
 ## Phase 2 - Semantic Analysis
 
