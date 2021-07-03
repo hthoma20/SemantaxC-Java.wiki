@@ -11,7 +11,7 @@ $a + b$ --- The syntactic pattern (what you say)
 Pattern semantics can take on three different forms: functional (as in the `a+b` pattern above), expression macro, and statement macro.
 
 ### Functional patterns
-A functional pattern is a definition of the syntax to call a particular function. In the integer addition case above, we specified that when the parser sees an `int` followed by a `+` followed by another `int`, what the programmer means, is to call the function `(a: int, b: int) { @addint(a, b }`.
+A functional pattern is a definition of the syntax to call a particular function. In the integer addition case above, we specified that when the parser sees an `int` followed by a `+` followed by another `int`, what the programmer means, is to call the function `(a: int, b: int) { @addint(a, b) }`.
 
 The following two snippets of code are essentially equivalent. 
 ```
