@@ -59,7 +59,7 @@ Secondly, this is pattern uses a "free" or "generic" type. This type will be bou
 Third, there is a special type used in this macro - *name*. Arguments with type *name* can only be used in macro patterns. They will be bound only to a named variable, and usages of that name in the semantic body are replaced with the bound variable's name during expansion. A name is qualified with the type of variable that it names, i.e `name(int)`, will only match a variable with type `int`. As used above, an unqualified name matches only a name that has not yet been declared.
 
 
-# Alternatives
+## Alternatives
 
 Sometimes you'd like for there to be multiple ways to refer to the same semantics based on context. A pattern declaration can include more than one syntactic pattern. For example, in the core module, there are multiple syntax patterns for variable declaration:
 ```
@@ -71,3 +71,7 @@ macro
 ```
 
 In this case, whether you type `let x = 4` or `let x be 4`, you are referring to the same pattern semantics (in this case a statement macro).
+
+# Phrases
+
+A phrase is a list of *words* (alpha-numeric), *symbols*  (non alpha-numeric excluding white space, and [,$(){}], and *expressions*. A phrase is matched to a pattern.
