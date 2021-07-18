@@ -74,4 +74,16 @@ In this case, whether you type `let x = 4` or `let x be 4`, you are referring to
 
 # Phrases
 
-A phrase is a list of *words* (alpha-numeric), *symbols*  (non alpha-numeric excluding white space, and [,$(){}], and *expressions*. A phrase is matched to a pattern.
+A phrase is a list of *words* (alpha-numeric), *symbols*  (non alpha-numeric excluding white space, and `[,$(){}]`), and *expressions*. A phrase is matched to a pattern.
+Since a phrase is matched to a pattern, and that pattern may have some return value, a phrase is itself an expression. The natural way to express the grammar for this would be
+```
+Phrase := (Expression | Word)+
+Expression := (Phrase | Literal | ...)
+```
+However, since JavaCC constructs an LL parser, left recursion is forbidden. So from the grammar point of view, a Phrase cannot begin with an Expression, and also itself be an expression. So the grammar is reformulated as such
+```
+Expression := (Literal | ...) // Doesn't include Phrase
+Phrase := (Expression | Word)+
+Statement := Phrase ";"
+```
+But, in the AST Phrase extends Expression. This means that everywhere in the grammar that depends on sub-expressions will look for a Phrase. This Phrase can still be used to build the AST as if it were an expression.
