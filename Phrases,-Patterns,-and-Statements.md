@@ -77,8 +77,8 @@ In this case, whether you type `let x = 4` or `let x be 4`, you are referring to
 A phrase is a list of *words* (alpha-numeric), *symbols*  (non alpha-numeric excluding white space, and `[,$(){}]`), and *expressions*. A phrase is matched to a pattern.
 Since a phrase is matched to a pattern, and that pattern may have some return value, a phrase is itself an expression. The natural way to express the grammar for this would be
 ```
-Phrase := (Expression | Word)+
 Expression := (Phrase | Literal | ...)
+Phrase := (Expression | Word)+
 ```
 However, since JavaCC constructs an LL parser, left recursion is forbidden. So from the grammar point of view, a Phrase cannot begin with an Expression, and also itself be an expression. So the grammar is reformulated as such
 ```
