@@ -2,7 +2,7 @@
 
 ## Overview
 
-SemantaxC a set of Semantax source code files, and outputs an executable file (.out, .exe) or produces an error message if the source code has some error. From a high level, this is accomplished in three phases:
+SemantaxC takes a set of Semantax source code files, and outputs an executable file (.out, .exe) or produces an error message if the source code has some error. From a high level, this is accomplished in three phases:
 
 1. Parsing,
 2. Semantic analysis, and
