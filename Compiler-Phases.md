@@ -20,17 +20,27 @@ The responsibility of the parser is to verify that a source program is *syntacti
 
 By the end of the first phase, we know the form of the program as far as module definitions, pattern definitions, statements, and primitives. However, since much of Semantax's syntax is defined by patterns *in* the programs themselves, a second parsing pass is needed to determine the semantics of the program. The second phase (the "phrase parser") parses each phrase using the patterns which are in scope. For now, the phrase parser is a top-down recursive decent parser. Terminals are represented by single words, and by the types of sub-expressions. Non-terminals are defined by the patterns.
 
-By the end of the second phase, each phrase in the AST will either be replaced by a **pattern invocation**, or replaced by its expansion, in the case of a phrase which is matched to a macro pattern. A pattern invocation is a node which represents which pattern should be called with which sub-expressions.
-During the second phase, some amount of type checking is automatically completed, in that pattern invocations are all typed correctly, since the types of expressions is the basis for the parse.
-
+Since parsing phrases requires the types of subexpressions to be known, type annotations and phrase parsing are done in a single pass.
 
 [semantax.jj]: https://github.com/hthoma20/SemantaxC-Java/blob/main/src/com/semantax/parser/grammar/semantax.jj
 
-## Phase 2 - Semantic Analysis
+## Phase 2 - Type Annotations and Phrase Parsing
 
-The semantic phase has multiple responsibilities. It lays ground work for code generation by ensuring that the AST is semantically correct (up to the guarantees of the Semantax language), and by adding annotations to the AST regarding variable referencing.
+This phase is responsible for "understanding" the input program. It annotates each expression with its Type, and performs phrase paring on each phrase.
 
-A working list of the semantic checks performed:
+A high level view of this phase:
+for each phrase in the program:
+  1. annotate each sub-expression in the phrase with its type
+  1. given the current symbol table and patterns in scope, parse the phrase into one of the following:
+      - PatternInvocation (a runtime call to a pattern's semantic function)
+      - StatementList (a list of statements defined by a macro pattern's semantics)
+  1. if the phrase is parsed into a StatementList,
+      1. visit each statement:
+          - if it is a @decl, then add an entry to the symbol table
+
+
+A working list of the gauruntees by the end of this phase:
+- the AST will have no Phrase elements
 - the name in a @decl(name, type) progcall is not already declared in the local scope
 - the name in an @bind(name, value) progcall is already declared in the scope and has type assignable from the type of the value
 - the arg type is assignable to the input type in an @invokefun(fun, arg) progcall
@@ -38,8 +48,8 @@ A working list of the semantic checks performed:
 - the name of a variable reference will have already been declared and bound at the point of execution
 
 A working list of annotations made:
-- variable references are tied to their @decl progcall
-- @jumpif progcalls are tied the the corresponding @label
+- Expressions are linked to their Type
+- @jumpif progcalls are linked to the corresponding @label
 
 
 ## Phase 3 - Code generation
