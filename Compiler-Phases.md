@@ -26,7 +26,7 @@ Since parsing phrases requires the types of subexpressions to be known, type ann
 
 ## Phase 2 - Type Annotations and Phrase Parsing
 
-This phase is responsible for "understanding" the input program. It annotates each expression with its Type, and performs phrase paring on each phrase.
+This phase is responsible for "understanding" the input program. It annotates each expression with its Type, and performs phrase paring on each phrase. As a pre-condition, Phase 2 expects that for each Phrase that must be parsed, the phrase will be a child of either a Statement, or a ParsableExpression.
 
 A high level view of this phase:
 for each phrase in the program:
