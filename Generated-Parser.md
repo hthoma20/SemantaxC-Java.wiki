@@ -17,24 +17,23 @@ When a new token is needed and is not already on the token queue, `token_source.
 
 `jj_nt: Token`: the next available token\
 `jj_ntk: int`: the 'kind' of the next available token (i.e `WORD` or `R_BRACKET`). `-1` if not yet available.\
-`jj_lookingAhead`: whether we are currently looking ahead or parsing\
+`jj_lookingAhead`: whether we are currently looking ahead or parsing
 
-`jj_ntk_f()`: find and return the next token by checking the token queue. If the queue has only the current token, call `token_source.getNextToken()`, push it to the queue, and return it.
+`jj_ntk_f()`: find and return the next token by checking the token queue. If the queue has only the current token, call `token_source.getNextToken()`, push it to the queue, and return it.\
 `jj_consume_token(kind: int)`: remove the current token from the queue. The new current token must match the given kind, otherwise a `ParseException` is thrown. 
 
 ### Methods and variables only used for error messages
 
-`jj_la1: int[]`: Each choice point is assigned a sequential id. This array tracks the value of `jj_gen` when ever a choice point fails, essentially keeping a record of what token was consumed at each choice point. Used for printing error messages.
-`jj_gen: int`: the current "generation" of parsing. Incremented after each token is consumed. 
+`jj_la1: int[]`: Each choice point is assigned a sequential id. This array tracks the value of `jj_gen` when ever a choice point fails, essentially keeping a record of what token was consumed at each choice point. Used for printing error messages.\
+`jj_gen: int`: the current "generation" of parsing. Incremented after each token is consumed.\
 `token_source: SemantaxParserTokenManager`: the source of tokens to query when a next token is needed.
 
 
-`generateParseException()`: create a parse exception based on the current state of parsing. 
+`generateParseException()`: create a parse exception based on the current state of parsing.\
 `jj_rescan_token()`: 
-`
 
 
 ### Methods and variables only used for debugging
 
-`trace_call()`: print Call trace if DEBUG_PARSER option is on
+`trace_call()`: print Call trace if DEBUG_PARSER option is on\
 `trace_return()`: print Return trace if DEBUG_PARSER option is on
