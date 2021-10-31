@@ -25,3 +25,14 @@ The issue in essence is that brackets are allowed to be used in arbitrary expres
 1. Parse array literals during the phrase parsing phase
 2. Restrict how brackets can be used in patterns
 3. Change the syntax for array literals
+
+## Option 1: Parse array literals during phrase parsing
+
+## Option 2: Restrict how brackets can be used in patterns
+
+We could restrict that patterns can only use brackets if they are properly matched in the pattern itself. When an open bracket is seen, we can determine whether it belongs to an array or a phrase by looking ahead to the next tokens. If the very next token is a close bracket, then we are looking at the empty array. Otherwise, if we see a COMMA token before the R_BRACKET, then we are looking at an array. Otherwise, we are looking at a phrase element.
+
+
+## Option 3: Change syntax for array literals
+
+To avoid this ambiguity altogether, array literals could be enclosed in curly braces (just "braces") i.e `{` and `}`. Since single element array literals require a trailing comma, there is no ambiguity between arrays and functions, except for `{}`. Is this the empty array, or is this the do-nothing function? In this option, the empty array would need to be expressed with a comma, `{,}`.
