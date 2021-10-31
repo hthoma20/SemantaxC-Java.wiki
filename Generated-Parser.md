@@ -22,7 +22,8 @@ When a new token is needed and is not already on the token queue, `token_source.
 
 `getToken(index: int)`: find and return the token with the given index (current token is index 0). Note that this is an `O(n)` operation since is traverses a linked list and may need to read from the token source.\
 `jj_ntk_f()`: find and return the next token by checking the token queue. If the queue has only the current token, call `token_source.getNextToken()`, push it to the queue, and return it.\
-`jj_consume_token(kind: int)`: remove the current token from the queue. The new current token must match the given kind, otherwise a `ParseException` is thrown. 
+`jj_consume_token(kind: int)`: remove the current token from the queue. The new current token must match the given kind, otherwise a `ParseException` is thrown.\
+`jj_scan_token(kind: int): boolean`: 
 
 ### Methods and variables only used for error messages
 
