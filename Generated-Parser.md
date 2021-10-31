@@ -17,8 +17,10 @@ When a new token is needed and is not already on the token queue, `token_source.
 
 `jj_nt: Token`: the next available token\
 `jj_ntk: int`: the 'kind' of the next available token (i.e `WORD` or `R_BRACKET`). `-1` if not yet available.\
-`jj_lookingAhead`: whether we are currently looking ahead or parsing
+`jj_lookingAhead: boolean`: whether we are currently looking ahead or parsing\
+`jj_scanpos: Token`: the current token that is being scanned. This tracks where to jump back to after performing lookahead.
 
+`getToken(index: int)`: find and return the token with the given index (current token is index 0). Note that this is an `O(n)` operation since is traverses a linked list and may need to read from the token source.\
 `jj_ntk_f()`: find and return the next token by checking the token queue. If the queue has only the current token, call `token_source.getNextToken()`, push it to the queue, and return it.\
 `jj_consume_token(kind: int)`: remove the current token from the queue. The new current token must match the given kind, otherwise a `ParseException` is thrown. 
 
