@@ -18,8 +18,8 @@ When a new token is needed and is not already on the token queue, `token_source.
 `jj_nt: Token`: the next available token\
 `jj_ntk: int`: the 'kind' of the next available token (i.e `WORD` or `R_BRACKET`). `-1` if not yet available.\
 `jj_lookingAhead: boolean`: whether we are currently looking ahead or parsing\
-`jj_la`
-`jj_scanpos: Token`: the current token that is being scanned. This tracks where to jump back to after performing lookahead.
+`jj_la`: ??\
+`jj_scanpos: Token`: the current token that is being scanned. This tracks where to jump back to after performing lookahead.\
 `jj_semLA: boolean`: the result of the most recent semantic lookahead\
 
 `getToken(index: int)`: find and return the token with the given index (current token is index 0). Note that this is an `O(n)` operation since is traverses a linked list and may need to read from the token source.\
@@ -32,6 +32,7 @@ When a new token is needed and is not already on the token queue, `token_source.
 
 
 `jj_3R_13`: ??
+`jj_2_2(xla: int)`: perform syntactic lookahead. `xla` is the number of tokens to lookahead.\
 
 ### Methods and variables only used for error messages
 
