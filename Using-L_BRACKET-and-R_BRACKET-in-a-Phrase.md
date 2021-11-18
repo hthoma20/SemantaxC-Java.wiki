@@ -28,11 +28,51 @@ The issue in essence is that brackets are allowed to be used in arbitrary expres
 
 ## Option 1: Parse array literals during phrase parsing
 
-## Option 2: Restrict how brackets can be used in patterns
+## Option 2: Restrict how brackets can be used in patterns (current approach)
 
-We could restrict that patterns can only use brackets if they are properly matched in the pattern itself. When an open bracket is seen, we can determine whether it belongs to an array or a phrase by looking ahead to the next tokens. If the very next token is a close bracket, then we are looking at the empty array. Otherwise, if we see a COMMA token before the R_BRACKET, then we are looking at an array. Otherwise, we are looking at a phrase element.
+We could restrict that patterns can only use brackets if they are properly matched in the pattern itself.
+When an open bracket is seen, we can determine whether it belongs to an array or a phrase by looking ahead
+to the next tokens. If the very next token is a close bracket, then we are looking at the empty array.
+Otherwise, if we see a COMMA token before the R_BRACKET, then we are looking at an array. Otherwise,
+we are looking at a phrase element.
+
+
+The relevant portion of the grammar will look like the following.
+```
+ArrayLit := [ Phrase , ]
+ArrayLit := [ Phrase ( , Phrase)* ]
+ArrayLit := [ ]
+
+
+Phrase := (
+    LOOKAHEAD( Does the next token end a phrase?_[1])
+    PhraseElement)+
+
+PhraseElement := (a bunch of other stuff)
+LOOKAHEAD( is this an array lit opener?_[2] )
+PhraseElement := ArrayLit
+PhraseElement := [
+PhraseElement := ]
+
+
+Pattern := PatternElement+
+
+PatternElement := [
+PatternElement := ]
+```
+
+[1]: We can tell if a token will end a phase based on its type. COMMA, R_PAREN, etc.
+    will end a phrase. The only ambiguity is with an R_BRACKET. In this case, we must
+    check what the previous L_BRACKET was used as.
+
+[2]: We can tell if an L_BRACKET opens an array because an array must have a comma,
+    whereas an L_BRACKET as a phrase element will not have a comma
 
 
 ## Option 3: Change syntax for array literals
 
-To avoid this ambiguity altogether, array literals could be enclosed in curly braces (just "braces") i.e `{` and `}`. Since single element array literals require a trailing comma, there is no ambiguity between arrays and functions, except for `{}`. Is this the empty array, or is this the do-nothing function? In this option, the empty array would need to be expressed with a comma, `{,}`.
+To avoid this ambiguity altogether, array literals could be enclosed in
+curly braces (just "braces") i.e `{` and `}`. Since single element array
+literals require a trailing comma, there is no ambiguity between arrays and functions,
+except for `{}`. Is this the empty array, or is this the do-nothing function?
+In this option, the empty array would need to be expressed with a comma, `{,}`.
