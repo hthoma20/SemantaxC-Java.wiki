@@ -11,38 +11,62 @@ Each block of memory (details described in later sections), must have the follow
 2. pointers
 3. data
 
-The header is simply a single `unsigned int` indicating the number of pointers which follow.
+The header is an `unsigned int` indicating the number of pointers which follow, as well as a `bool` (the "marked" flag)
+indicating whether the block of memory is reachable. The marked flag is only relevant during garbage collection.
 The pointers section contains pointers to other data which must be kept alive if this data is alive.
-The data section is more built in primitives as described in the section about [built-ins](#built-in-types), data in this
+The data section is for built in primitives as described in the section about [built-ins](#built-in-types), data in this
 section is not pointers.
 
-Note the it is undecided whether the header will also include a "marked" flag, see below.
-
-Data that is subject to garbage collection is said to be "Collectable". Specifically, any `struct` whose first member is a `GcHeader` is collectable. Collectable objects can be cast to `Collectable`:
+Data that is subject to garbage collection is said to be "Collectable". Specifically, any `struct` whose first member is a
+`GcHeader` is collectable. Collectable objects can be cast to `Collectable`:
 ```
 struct GcHeader {
-   unsigned int pointers;
+    unsigned int poiners;
+}
+
+struct Collectable {
+    GcHeader header;
 }
 ```
 
-
 ## Allocation
 
+When new memory is allocated, `gcalloc` should be used to ensure that the memory is tracked
+properly and the header is set correctly.
 
+There are three sets used in garbage collected allocations:
+1. All allocations tracks every block of memory that has so far been allocated, but not freed
+2. All root allocations, that is allocations that are kept alive becasaue they are direcly
+    accessible. All other reachable memory is transitively reachable to the roots.
+3. All marked allocations, this is used during grabage collection itself to maintain all
+    reachable allocations.
 
-
-## Header design
-
-### Option 1: Include a `marked` flag in the header
-
-### Option 2: Mark objects as reachable with a set (currently preferred approach)
-
-### Option 3: Use no header
+A call to `gcalloc` first allocates memory using `malloc`, and tracks that memory as part of the allocations.
 
 
 # Built-in types
 
+```
+struct Bool : Collectable {
+    int value;
+}
+struct Int : Collectable{
+    int value;
+}
+struct String : Collectable {
+    char* value;
+    unsigned int length;
+}
 
+struct Array : Collectable {
+    void** array;
+    unsigned int length;
+}
+struct Func : Collectable {
+    void* closure;
+    void* (*fun)(void* closure, void* arg);
+}
+```
 
 # Records
 
